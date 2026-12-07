@@ -1,0 +1,35 @@
+# C-Lasso tuning constant c_rho = 0.4 on the 12-cell grid of the v5 baseline (2026-12-04:
+# "could we consider a larger range? we may include c_rho = .4?"). Same configs as the v5 tuning runs
+# uni_s6_lam{0p05,0p2}_noboot_* apart from c_rho; main runner,
+# scaled C-Lasso, no bootstrap. 12,000 units; the v5 c_rho = 0.2 runs were about 6% of the v5 campaign's
+# estimated cost, i.e. a few hundred CPU-h at most.
+# Memory: a no-bootstrap run is a prefix of the bootstrap run: at most 5.17G at (400,200), 2.70G at (400,100),
+# under 2G elsewhere. 24 x 6G + 104 x 3G = 456G, 128 CPUs. Node 12 (no AVX-512) excluded, as in unified_v5.
+# finalize: links the new designs into unified_v5/main (only now, so that no table build sees half-finished
+# designs) and builds the v5-layout paper tables (--designs v5: no design (iv), no (1600,25) cells, tab_dep in
+# extra/, c_rho = 0.4 column, extra/tab_app_ic) into unified_v5/paper_tables_v5.
+name: unified_v5_s6d
+root: ~/sim_runs/unified_v5_s6d
+seeds: "2024:1000"
+jobs:
+  main:
+    - configs/unified_v5/uni_s6_lam0p4_noboot_G*_T*.yaml
+
+big:
+  main:
+    - configs/unified_v5/uni_s6_lam0p4_noboot_G400_T200.yaml
+big_workers: 24
+big_mem: 6G
+
+python: python3
+workers: 104
+mem: 3G
+time: "12:00:00"
+reserve_minutes: 45     # longest unit: a (400,200) no-bootstrap run, 95th percentile ~23 min (unified_s6c)
+partition: large
+qos: <qos>
+exclude: "<nodes>"
+
+finalize_cmd: "for d in {root}/main/uni_s6_lam0p4_*; do ln -sfn \"$d\" ~/sim_runs/unified_v5/main/; done && python3 revision/make_sim_tables_unified.py --designs v5 --ic plain --main ~/sim_runs/unified_v5 --oracle ~/sim_runs/unified_v5 --out ~/sim_runs/unified_v5/paper_tables_v5"
+finalize_mem: 32G
+finalize_time: "02:00:00"

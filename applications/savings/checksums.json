@@ -1,0 +1,13 @@
+{
+ "archive": {
+  "file": "datav4.0.zip",
+  "bytes": 16037457,
+  "md5": "a61cc1f89000677b46dcfbc492e81b64",
+  "sha256": "f79fe1fee323fe868eb6a666fe651bbbc51e97241733113a1f2f2c2838398433"
+ },
+ "prepared": {
+  "nodes.csv": "7438f7f46775e1064c53321d3a7d2652a6206571e9a147b05394fe8acc56e8e4",
+  "edges.csv": "bf53711362b84d5bc5349998d7fda6403a566f1068f3484812501e384bc09040"
+ },
+ "note": "prepared files with LF line endings, as written by prepare_data.py; the run of the paper read the same files with CRLF line endings (nodes 712baff9..., edges 0deaec0b... in results/savings/observed.json)"
+}

@@ -1,0 +1,33 @@
+# v5 unified design (2026-12-02), baseline u8: a ~ U[-1,1], x = 0.8 a + e; network as in the July
+# text: N_i ~ U{0,...,N_max} (maxNF = N_max + 1), friends drawn from the other members
+name: "uni_s6_lam0p2_noboot_G100_T100"
+description: "C-Lasso tuning c_rho = 0.2, no bootstrap, G=100, n=100"
+runner: "main"
+
+# Design: a_g = factor_sd * U(-sqrt3, sqrt3), x = gamma_x a_g + s_g e, mu_g = m(a_g, b_g)
+K0: 2
+shares: [0.6, 0.4]
+a0: [[1.5, -1], [0, 1]]   # rows: clusters; cols: (beta_bar, beta)
+cst0: [-0.5, 0]
+mu_design: "factor_lin"
+factor_dist: "uniform"
+factor_sd: 0.5773502691896258
+gamma_x: 0.8
+maxNF: 6
+exclude_self: true
+G: 100
+T: 100
+
+# Estimation
+K_max: 4
+lam: 0.2
+ic_const: 0.25
+bootstrap_B: 0
+bootstrap_alpha: 0.05
+skip_bootstrap_if_K_wrong: false
+compare: false
+pooled_fe: false
+classo_metric: "within_diag"
+
+seed_start: 2024
+seed_count: 1000

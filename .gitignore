@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------------------
+# Data never go into this repository.
+# ---------------------------------------------------------------------------
+/data/**
+!/data/README.md
+
+# data file formats, wherever they are
+*.dta
+*.sav
+*.sas7bdat
+*.xpt
+*.rds
+*.RData
+*.zip
+*.gz
+*.tar
+*.7z
+*.xlsx
+*.xls
+*.pkl
+*.pickle
+*.parquet
+*.feather
+*.h5
+*.hdf5
+# CSV files: only the aggregate result files listed here are tracked
+*.csv
+!/results/savings/bias/bias_table.csv
+!/results/savings/robust/subsamples.csv
+!/results/savings/types/bias/bias_table.csv
+!/simulations/revision/ic_tuning/kmeans_constants_v2.csv
+!/reference_tables/simulations/tab_app_dialpc.csv
+
+# ---------------------------------------------------------------------------
+# Licence files of the solver
+# ---------------------------------------------------------------------------
+*.lic
+mosek.lic
+**/mosek/
+
+# ---------------------------------------------------------------------------
+# Run folders, generated output, caches
+# ---------------------------------------------------------------------------
+/runs/
+/output/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+*.log
+*.aux
+.DS_Store
+Thumbs.db

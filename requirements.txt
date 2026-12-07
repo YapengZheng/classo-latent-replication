@@ -1,0 +1,27 @@
+# Python 3.13
+#
+#   python -m venv .venv
+#   .venv/Scripts/python -m pip install -r requirements.txt        (Windows)
+#   .venv/bin/python -m pip install -r requirements.txt            (Linux, macOS)
+
+# numerical code
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+statsmodels==0.14.6
+scikit-learn==1.7.2
+cvxpy==1.7.5
+Mosek==11.2.0        # needs a licence file, see README.md, "Solver"; not needed for the quick mode
+clarabel==0.11.1     # open-source fallback for the C-Lasso step, see README.md, "Solver"
+scs==3.3.1           # installed with cvxpy; pinned so that the environment is the tested one
+osqp==1.1.3          # installed with cvxpy; pinned for the same reason
+pyarrow==24.0.0      # simulation output files
+PyYAML==6.0.3        # simulation configs and campaign specs
+tqdm==4.67.3
+
+# notebooks
+matplotlib==3.11.2
+nbconvert==7.17.2
+nbclient==0.11.0
+nbformat==5.11.1
+ipykernel==7.4.0

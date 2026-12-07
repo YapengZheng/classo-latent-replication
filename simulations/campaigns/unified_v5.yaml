@@ -1,0 +1,51 @@
+# v5 rerun of the unified design (2026-12-02): the v4 designs with the network of the
+# July text: N_i ~ U{0, 1, ..., N_max} = {0} u [N_max] (N_max = 5; 2 and 10 in designs (vii), (viii)), i.e.
+# maxNF = N_max + 1, and the friends drawn from the other members of the group only (exclude_self: true; in v4,
+# N_i ~ U{0..4} and i could draw itself, that link being dropped). Everything else as in v4 (campaigns/unified_v4.yaml):
+# configs/unified_v5/ (revision/make_configs_v4.py --baseline u8 --network july), same design names, so that
+# revision/make_sim_tables_unified.py --designs v4 reads them.
+#   main runner:   design (i) on the 12-cell grid, designs (ii)-(viii) at (400,50) (scaled C-Lasso, B = 500, pooled
+#                  K = 1 fit with its bootstrap), and the C-Lasso tuning grid c_rho in {0.05, 0.2} (no bootstrap)
+#   oracle runner: the same 19 bootstrap designs plus the oracle-only cells (iv) and (vi) at (1600,25); B = 500,
+#                  plug-in and structural RE / CRE in the same run (re_gh, cre_gh, sre_gh, scre_gh)
+# Not rerun (old DGP, not in the paper): the one-cluster grid and the Euclidean comparison (extra/ tables of v3).
+# 64,000 units; about 7,700 CPU-h (main ~3,900, tuning grid ~2,200, oracle with structural RE/CRE ~1,600):
+# about 60-65 h on 128 workers (v4 took about 41 h).
+name: unified_v5
+root: ~/sim_runs/unified_v5
+seeds: "2024:1000"
+jobs:
+  main:
+    - configs/unified_v5/uni_anchor_*.yaml
+    - configs/unified_v5/uni_[bfgn]*_G400_T50.yaml
+    - configs/unified_v5/uni_s6_*.yaml
+  oracle:
+    - configs/unified_v5/uni_anchor_*.yaml
+    - configs/unified_v5/uni_[bfgn]*_G400_T50.yaml
+    - configs/unified_v5/uni_fscale_G1600_T25.yaml
+    - configs/unified_v5/uni_bb3_G1600_T25.yaml
+
+# Memory (true peaks, memwrap): main (400,200) 5.17G with the pooled bootstrap; the no-bootstrap tuning runs at
+# (400,200) are a prefix of it; (400,100) main 2.70G; oracle (1600,25) 1.5G (pilot_u8); everything else under 2G.
+# 24 x 8G + 104 x 3G = 504G of the 512G QOS cap; 128 CPUs.
+big:
+  main:
+    - configs/unified_v5/uni_anchor_G400_T200.yaml
+    - configs/unified_v5/uni_s6_lam0p05_noboot_G400_T200.yaml
+    - configs/unified_v5/uni_s6_lam0p2_noboot_G400_T200.yaml
+big_workers: 24
+big_mem: 8G
+
+python: python3
+workers: 104
+mem: 3G
+time: "4-00:00:00"      # expected ~60-65 h of work per worker; MaxWall is 5 days
+reserve_minutes: 90     # longest units: a (400,200) main run, ~30-40 min; a (1600,25) beta_bar_1 = 3 oracle run, ~20 min
+partition: large
+qos: <qos>
+exclude: "<nodes>"   # node 12 has no AVX-512 (bit-reproducibility)
+
+# IC: plain rule log(log n)/(4n), the paper rule from 2026-12-01 (no kappa_G floor)
+finalize_cmd: "python3 revision/make_sim_tables_unified.py --designs v4 --ic plain --main {root} --oracle {root} --out {root}/paper_tables"
+finalize_mem: 32G
+finalize_time: "02:00:00"
