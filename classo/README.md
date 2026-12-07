@@ -29,7 +29,11 @@ The drivers take any dataset in the `nodes.csv` / `edges.csv` format.
 | `generic_robust.py singles` / `subsamples` / `summarize` | robustness checks |
 | `multi_type_peers.py observed` / `bias` | the model of Appendix D with one peer average per type of link |
 
-`applications/savings/pipeline.py` holds the exact command lines, and the notebook calls it. Run
+The Add Health application has its own drivers, which read the licensed extract:
+`run_empirical.py` (estimates, IC, APEs, bootstraps), `run_homogeneity_test.py` (tests),
+`run_robustness.py` and `network_construction_stats.py`.
+
+`applications/*/pipeline.py` hold the exact command lines, and the notebooks call them. Run
 the scripts with `python -I -X utf8`. They add their own folder to the import path and set one
 numerical thread per process.
 

@@ -23,11 +23,17 @@
 *.feather
 *.h5
 *.hdf5
+# file names of the restricted Add Health extract
+*Add_health*
+*addhealth*.csv
+*Risky_*
 # CSV files: only the aggregate result files listed here are tracked
 *.csv
 !/results/savings/bias/bias_table.csv
 !/results/savings/robust/subsamples.csv
 !/results/savings/types/bias/bias_table.csv
+!/results/addhealth/main/*.csv
+!/results/addhealth/homtest/null_draws.csv
 !/simulations/revision/ic_tuning/kmeans_constants_v2.csv
 !/reference_tables/simulations/tab_app_dialpc.csv
 

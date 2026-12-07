@@ -30,3 +30,5 @@ Microfinance", *Science* 341, 1236498. Replication data: Harvard Dataverse,
 
 The full mode of the notebook runs these steps, and `prepare_types.py` for Appendix D. The quick
 mode needs none of these files.
+
+The Add Health data are restricted-use and cannot be shared (`applications/addhealth/DATA.md`).

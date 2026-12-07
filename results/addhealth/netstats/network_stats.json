@@ -1,0 +1,37 @@
+{
+ "sample": {
+  "analysis_schools": 119,
+  "analysis_students": 9262,
+  "school_size_mean": 77.83193277310924,
+  "school_size_median": 58.0,
+  "school_size_harmonic_mean": 50.87989832871519
+ },
+ "nominations_per_student": {
+  "cells_used": 7.122327790973872,
+  "non_id_codes": 1.696069963290866,
+  "id_nominations": 5.426257827683006,
+  "in_sample_friends": 1.0481537464910387,
+  "id_not_in_extract": 4.362664651263226,
+  "share_no_nomination": 0.08173180738501404,
+  "share_no_id_nomination": 0.12858993737853594,
+  "share_id_nominees_in_sample": 0.19331328779943846
+ },
+ "network": {
+  "out_degree_mean": 1.0481537464910387,
+  "out_degree_sd": 1.506367130435296,
+  "in_degree_mean": 1.0481537464910387,
+  "in_degree_sd": 1.6393459942137703,
+  "share_out_degree_0": 0.500431872165839,
+  "share_in_degree_0": 0.5127402288922479,
+  "share_isolated": 0.3646080760095012,
+  "n_ties": 9708,
+  "share_ties_reciprocated": 0.43016069221260816,
+  "share_schools_mean_degree_below_0.5": 0.36134453781512604,
+  "school_mean_degree_median": 0.5957446808510638,
+  "peer_term_mean": 0.20767953700670735,
+  "peer_term_sd": 0.2460140867026132,
+  "peer_term_within_school_sd": 0.2219194966736937,
+  "peer_term_within_share_of_variance": 0.8033444584189786,
+  "peer_term_within_sd_connected": 0.2491817806211691
+ }
+}

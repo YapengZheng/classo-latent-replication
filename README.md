@@ -9,7 +9,11 @@ The repository reproduces
 - the empirical application of Section 5 and Appendix D (savings accounts in 75 Indian villages),
 - the Monte Carlo simulations of Section 4 and Appendix C.
 
+It also holds the code and aggregate results of an application to the Add Health data, which is
+not in the current version of the paper (see "Add Health application" below).
+
 No data file is in the repository. The village data are public and are downloaded by the user.
+The Add Health data are restricted and cannot be shared.
 
 ## Quick start
 
@@ -34,6 +38,7 @@ with an error if anything differs. Quick mode needs no data file and no solver l
 | `notebooks/savings_application.ipynb` | Section 5 and Appendix D, stored with the outputs of a quick-mode run. |
 | `classo/` | Estimation code: first-step NPL, scaled C-Lasso, classification, post-classification NPL, information criterion, bootstrap bias correction, APEs, tests of slope homogeneity. `classo/README.md` maps the paper to the functions. |
 | `applications/savings/` | Data download with checksums, data preparation, the pipeline (one command per step), the table script. |
+| `applications/addhealth/`, `notebooks/addhealth_application.ipynb`, `results/addhealth/` | The Add Health application: pipeline, export of aggregates, notebook, stored aggregates. |
 | `results/savings/` | Stored aggregate results: estimates, IC values, bootstrap draws of the estimators, test draws. |
 | `simulations/` | Runners, design files, campaign scripts and the table script of the simulations, with `GUIDE.md`. |
 | `reference_tables/` | The LaTeX tables and the figure file as used in the paper. |
@@ -72,6 +77,20 @@ paper are longer, because that run shared the machine with other jobs.
 `applications/savings/pipeline.py` prints the command line of every step, so each step can also
 be run by hand. A reduced run for a first check: `B_BIAS = 100`, `B_TEST = 49`,
 `SUBSAMPLES = "1:5"`. The estimates, the IC and the classification are then exact.
+
+## Add Health application
+
+The procedure is applied to the friendship networks of 119 schools (9,262 students) in the Add
+Health data, with risky behavior as the outcome. The information criterion selects one cluster,
+and the two bootstrap tests do not reject slope homogeneity (p-values 0.358 and 0.285).
+`notebooks/addhealth_application.ipynb` shows the results from the stored aggregates in a few
+seconds, without any data.
+
+The data are restricted-use and are not in this repository. `applications/addhealth/DATA.md`
+explains how to apply for them, which variables the code needs, and which results are exported.
+The stored results cover the whole sample and the partition with two clusters. Statistics of
+groups of fewer than 20 schools, minima and maxima, and counts of dropped students or schools
+are left out. A licensed user reruns everything with `MODE = "full"` (about 50 CPU-hours).
 
 ## Simulations
 
