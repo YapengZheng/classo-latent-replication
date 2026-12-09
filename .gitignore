@@ -34,6 +34,7 @@
 !/results/savings/types/bias/bias_table.csv
 !/results/addhealth/main/*.csv
 !/results/addhealth/homtest/null_draws.csv
+!/results/addhealth/types/bias_table.csv
 !/simulations/revision/ic_tuning/kmeans_constants_v2.csv
 !/reference_tables/simulations/tab_app_dialpc.csv
 

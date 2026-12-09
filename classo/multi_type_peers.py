@@ -13,8 +13,10 @@ with the single peer column replaced by M columns.  The C-Lasso and the classifi
 core's (``classo_classify``), which take any regressor matrix.  The core is imported, not edited.
 
 Specs
-  all   one type, the network of Section 5.  A check: it must reproduce the run of Section 5.
-  kin   two types: relatives (``adj_rel``) and the other links of the network of Section 5.
+  all     one type, the network of Section 5.  A check: it must reproduce the run of Section 5.
+  kin     two types: relatives (``adj_rel``) and the other links of the network of Section 5.
+  gender  two types: male friends and female friends (Add Health; the two networks are built by
+          ``applications/addhealth/peer_types.py``).
 
 Subcommands
   observed   first step, C-Lasso path for K = 1..K_max, IC, post-classification estimates
@@ -59,7 +61,8 @@ import generic_homtest as gh  # noqa: E402
 
 er.set_core(ec)
 SEED = 2024
-TYPE_NAMES = {"all": ["peer"], "kin": ["peer_rel", "peer_other"]}
+TYPE_NAMES = {"all": ["peer"], "kin": ["peer_rel", "peer_other"],
+              "gender": ["peer_male", "peer_female"]}
 
 
 # ---------------------------------------------------------------------------
@@ -92,12 +95,24 @@ def load_inputs(s3: Path, types_pkl: Path, spec: str) -> dict:
             if rel.shape != F.shape or (rel > F).any():
                 raise SystemExit(f"village {inp['group_ids'][g]}: adj_rel is not inside the S3 network")
             A_lists.append([csr_matrix(rel), csr_matrix(F - rel)])
+    elif spec == "gender":
+        with open(types_pkl, "rb") as f:
+            tp = pickle.load(f)
+        if [str(g) for g in tp["group_ids"]] != [str(g) for g in inp["group_ids"]]:
+            raise SystemExit("types.pkl and inputs.pkl list different groups")
+        A_lists = []
+        for g, F in enumerate(FF_list):
+            male, female = tp["A"]["male"][g].toarray(), tp["A"]["female"][g].toarray()
+            if male.shape != F.shape or not np.array_equal((male + female) > 0, F > 0):
+                raise SystemExit(f"group {g}: the two networks do not add up to the network of the run")
+            A_lists.append([csr_matrix(male), csr_matrix(female)])
     else:
         raise SystemExit(f"unknown spec {spec!r}")
     W_lists = [[row_normalise(A) for A in As] for As in A_lists]
     return {"y_list": y_list, "cov_list": cov_list, "FF_list": FF_list, "A_lists": A_lists,
             "W_lists": W_lists, "group_ids": [str(g) for g in inp["group_ids"]],
-            "sizes": [len(y) for y in y_list], "M": len(W_lists[0])}
+            "sizes": [len(y) for y in y_list], "M": len(W_lists[0]),
+            "placeholders": inp.get("placeholders")}
 
 
 def peers_of(W_list, prob: np.ndarray) -> np.ndarray:
@@ -308,8 +323,13 @@ def post_fit(y_list, X_list, W_lists, group, M, tol, max_iter) -> dict:
 # ---------------------------------------------------------------------------
 
 def _first(a, d):
-    rs = np.random.RandomState(a.seed_ccp)
-    ph = [rs.uniform(0, 1, len(y)) for y in d["y_list"]]
+    """The placeholder columns give the start of the first step only.  ``inputs.pkl`` may carry
+    those of the run it comes from (Add Health); otherwise they are drawn here, group by group."""
+    if d.get("placeholders") is not None:
+        ph = [np.asarray(u, dtype=float) for u in d["placeholders"]]
+    else:
+        rs = np.random.RandomState(a.seed_ccp)
+        ph = [rs.uniform(0, 1, len(y)) for y in d["y_list"]]
     return first_step(d["y_list"], d["cov_list"], d["W_lists"], ph, ec.NPL_TOL, ec.NPL_MAX_ITER)
 
 
@@ -372,9 +392,9 @@ def cmd_observed(a) -> None:
         Z1 = np.vstack([X[:, :M] - X[:, :M].mean(axis=0) for X in X_list])
         desc["within_village_corr_first_step"] = np.corrcoef(Z1, rowvar=False).tolist()
 
-    s3obs = json.loads((Path(a.s3) / "run" / "observed.json").read_text())["observed"]
-    ref = np.asarray(s3obs["labels2"])
-    if 2 in res["labels"]:
+    s3obs = json.loads((Path(a.s3) / "run" / "observed.json").read_text()).get("observed", {})
+    if 2 in res["labels"] and s3obs.get("labels2") is not None:   # partition of the one-type run
+        ref = np.asarray(s3obs["labels2"])
         lab = np.asarray(res["labels"][2])
         same = float(max(np.mean(lab == ref), np.mean(lab != ref)))
         desc["K2_agreement_with_S3"] = same

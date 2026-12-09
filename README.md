@@ -68,7 +68,7 @@ gives the commands that verify the archive and build the analysis files.
 |---|---|
 | Estimation and IC, K = 1, …, 4 | 2 minutes |
 | Bias correction and APEs, 1,000 bootstrap draws for K = 1 and K = 2 | 1.7 CPU-hours |
-| Homogeneity tests, 999 draws, whole procedure rerun in each draw | 13 CPU-hours |
+| Homogeneity tests, 1,000 draws, whole procedure rerun in each draw | 13 CPU-hours |
 | Robustness checks (tuning constant, starting values, 50 subsamples) | 5 CPU-hours |
 | Appendix D | 6 minutes with 20 processes |
 
@@ -82,7 +82,9 @@ be run by hand. A reduced run for a first check: `B_BIAS = 100`, `B_TEST = 49`,
 
 The procedure is applied to the friendship networks of 119 schools (9,262 students) in the Add
 Health data, with risky behavior as the outcome. The information criterion selects one cluster,
-and the two bootstrap tests do not reject slope homogeneity (p-values 0.358 and 0.285).
+and the two bootstrap tests do not reject slope homogeneity (p-values 0.358 and 0.285). With
+one peer effect for male friends and one for female friends, the criterion again selects one
+cluster (Section 7 of the notebook).
 `notebooks/addhealth_application.ipynb` shows the results from the stored aggregates in a few
 seconds, without any data.
 

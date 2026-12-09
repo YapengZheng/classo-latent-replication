@@ -1,0 +1,25 @@
+{
+ "friends_in_sample_per_student": {
+  "male": 0.48121356078600735,
+  "female": 0.5669401857050314
+ },
+ "share_without_friend_in_sample": {
+  "male": 0.6866767436838696,
+  "female": 0.6467285683437702,
+  "either": 0.500431872165839
+ },
+ "by_gender_of_student": {
+  "male_students": {
+   "male_friends": 0.5495960502692998,
+   "female_friends": 0.45646319569120286
+  },
+  "female_students": {
+   "male_friends": 0.41781106949646274,
+   "female_friends": 0.6693716188098211
+  }
+ },
+ "share_of_links_named_in_both_lists": 0.0,
+ "share_of_male_list_links_to_a_female_student": 0.007628449629795826,
+ "share_of_female_list_links_to_a_male_student": 0.006474957151018854,
+ "within_school_corr_of_the_two_peer_averages": 0.11330687743678851
+}

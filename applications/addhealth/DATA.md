@@ -66,6 +66,13 @@ aggregate files that may be copied, and stops with an error if one of its checks
 | `draws`, 1,000 draws | about 170 seconds per draw, 47 CPU-hours in total |
 | `robust` | several CPU-hours |
 
+**Male and female friends.** `applications/addhealth/peer_types.py` estimates the model with one
+peer effect for the friends named in the columns `mf1aid` ... `mf5aid` and one for the friends
+named in `ff1aid` ... `ff5aid`, with the sample and the settings of `main`. Its steps are
+`prepare`, `check`, `observed`, `bias` and `export` (or `full`); see its docstring. The export
+follows the rules below. Its aggregates are stored in `results/addhealth/types`, and Section 7
+of the notebook shows them. The steps take about 10 minutes with 20 cores.
+
 ## What is exported and what is not
 
 `export_aggregates.py` copies named fields only. Exported: estimates, APEs and bootstrap draws

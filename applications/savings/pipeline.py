@@ -110,7 +110,7 @@ def bias(run: Path = RUN, B: int = 1000, workers: int = 20, force: bool = False)
        log=run / "log_bias.txt")
 
 
-def test(run: Path = RUN, B: int = 999, workers: int = 16) -> None:
+def test(run: Path = RUN, B: int = 1000, workers: int = 16) -> None:
     """Draws 0..B-1 (seed 100000 + b).  Draws already on disk are kept, so the step resumes."""
     py("generic_homtest.py", "run-draws", "--out", run, "--B", B, "--workers", workers,
        log=run / "log_draws.txt")
@@ -315,7 +315,7 @@ def materialize_draws(results: Path, run: Path) -> None:
 
 
 def full(run: Path = RUN, data: Path = DATA, workers: int = 16, B_bias: int = 1000,
-         B_test: int = 999, bias_workers: int = 20, subsample_seeds: str = "1:50",
+         B_test: int = 1000, bias_workers: int = 20, subsample_seeds: str = "1:50",
          singles=None, force: bool = False) -> None:
     """All steps in order.  ``workers`` processes for the test draws and the robustness runs."""
     estimate(run, data, force)
@@ -351,7 +351,7 @@ if __name__ == "__main__":
     elif a.step == "bias":
         bias(run, a.B or 1000, 20, a.force)
     elif a.step == "test":
-        test(run, a.B or 999, a.workers)
+        test(run, a.B or 1000, a.workers)
     elif a.step == "joint":
         joint(run)
     elif a.step == "robust_singles":
