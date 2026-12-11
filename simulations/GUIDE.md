@@ -1,8 +1,8 @@
 # Simulations of Section 4 and Appendix C
 
-This folder holds the simulation code as it was run for the paper, a smoke example, and a
-script that checks the numbers quoted in the text. The simulations were not rerun for this
-package.
+This folder holds the simulation code as it was run for the paper, a smoke example, the script
+of Figure 3, and a script that checks the numbers quoted in the text. The simulations were not
+rerun for this package.
 
 ## Files
 
@@ -19,6 +19,7 @@ package.
 | `campaigns/unified_v5.yaml`, `campaigns/unified_v5_s6d.yaml` | The two campaigns behind the paper's tables. |
 | `revision/make_sim_tables_unified.py` | **Table script.** With `summary_statistic_rev.py`, `revision/make_sim_tables.py`, `revision/ic_tuning/`. |
 | `smoke_test.py`, `smoke_reference.json` | Smoke example (below). |
+| `first_step_figure.py`, `first_step_reference.json` | Figure 3 (below). |
 | `check_text_numbers.py` | Checks the simulation numbers quoted in the text of the paper against the LaTeX tables (below). |
 
 One replication is one call, which writes one small parquet file:
@@ -121,6 +122,29 @@ Expected result: the main runner and the fixed-effects columns of the oracle run
 the paper's run to about 1e-15. The RE and CRE columns agree to about 2e-5, because their
 optimiser stops at a tolerance. The test fails if a difference exceeds 1e-8 (1e-4 for the RE and
 CRE columns).
+
+## Figure 3
+
+```
+python simulations/first_step_figure.py              # about one minute, text set by LaTeX
+python simulations/first_step_figure.py --no-tex     # without a LaTeX installation
+```
+
+Figure 3 shows the first-step estimates of the peer effect, each of which uses one group. It
+is the histogram of the estimate minus the true value over the 400 groups of design (i) with
+G = 400, for n = 25, 50, 100 and 200, in the replication with seed 2024. The main runner keeps
+only the choice probabilities of the first step, so the script repeats the runner up to the
+first step with the same random draws. It writes `fig_first_step.pdf` and
+`first_step_estimates.csv` to `output/simulations`. It needs no convex solver.
+
+The script then compares the heights of the bars, the mean and the standard deviation of each
+panel with the values of the paper's figure (`first_step_reference.json`). It also checks the two
+standard deviations quoted in Section 4 (1.91 at n = 50 and 0.86 at n = 200). It stops with an
+error if anything differs. Expected result: equal bars, and means and standard deviations that
+agree to about 1e-15 (the tolerance is 1e-6).
+
+The paper's figure is set in the fonts of the paper by LaTeX (packages newtxtext and
+newtxmath). `--no-tex` uses the STIX fonts of matplotlib instead and changes nothing else.
 
 ## Numbers quoted in the text
 

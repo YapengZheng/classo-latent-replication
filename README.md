@@ -40,7 +40,7 @@ with an error if anything differs. Quick mode needs no data file and no solver l
 | `applications/savings/` | Data download with checksums, data preparation, the pipeline (one command per step), the table script. |
 | `applications/addhealth/`, `notebooks/addhealth_application.ipynb`, `results/addhealth/` | The Add Health application: pipeline, export of aggregates, notebook, stored aggregates. |
 | `results/savings/` | Stored aggregate results: estimates, IC values, bootstrap draws of the estimators, test draws. |
-| `simulations/` | Runners, design files, campaign scripts and the table script of the simulations, with `GUIDE.md`. |
+| `simulations/` | Runners, design files, campaign scripts, the table script and the script of Figure 3, with `GUIDE.md`. |
 | `reference_tables/` | The LaTeX tables and the figure file as used in the paper. |
 | `tools/compare_tables.py` | Compares generated tables with the reference tables. |
 
@@ -53,6 +53,7 @@ Generated files go to `output/` and `runs/`, which git ignores.
 | Tables 5 to 8, Figure 4, the homogeneity tests and the robustness checks of Section 5, Table D.1 | `notebooks/savings_application.ipynb`, quick mode | 20 seconds |
 | The same from the raw data | same notebook, `MODE = "full"` | about 20 CPU-hours |
 | Tables 1 to 4 and C.1 to C.4 | `simulations/GUIDE.md` | about 5,600 CPU-hours on a cluster |
+| Figure 3, first-step estimates of the peer effect in one replication, checked against the paper's figure | `python simulations/first_step_figure.py` | 1 minute |
 | Simulation numbers quoted in the text of Section 4 and Appendix C | `python -I simulations/check_text_numbers.py` | 1 second |
 | Two replications of the baseline design, checked against the paper's run | `python simulations/smoke_test.py` | 2 minutes |
 
@@ -100,6 +101,9 @@ are left out. A licensed user reruns everything with `MODE = "full"` (about 50 C
 command of the table script. The full set is 76,000 replications, run once on a SLURM cluster.
 The outputs of single replications are not stored here.
 
+Figure 3 uses one replication only. `simulations/first_step_figure.py` computes it again, draws
+the figure, and compares it with the paper's figure in about one minute. It needs no solver.
+
 ## Solver
 
 The C-Lasso step solves a convex problem with [cvxpy](https://www.cvxpy.org) and
@@ -119,6 +123,7 @@ select, it stops at a different partition, and IC(3) changes in the fourth decim
 | Test draw b | `100000 + b` |
 | Subsample s of the villages | `RandomState(s)`, s = 1, …, 50 |
 | Simulations | replication seeds 2024 to 3023 in every design, 500 bootstrap draws |
+| Figure 3 | replication seed 2024 of design (i) with G = 400 |
 
 ## Limits of reproducibility
 
