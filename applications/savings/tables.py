@@ -198,7 +198,7 @@ def tab_clusters(D):
         if c != "peer":
             L.append(row(nm, c))
     L += ["\\hline", "\\end{tabular}", "\\begin{tablenotes}",
-          "\\item \\footnotesize{Significance Level: *** 1\\%, ** 5\\%, * 10\\%.}", "\\end{tablenotes}",
+          "\\item \\footnotesize{\\textbf{Note}: Significance Level: *** 1\\%, ** 5\\%, * 10\\%.}", "\\end{tablenotes}",
           "\\end{threeparttable}", "}", "\\end{table}"]
     return "\n".join(L)
 
@@ -374,12 +374,17 @@ def fig_ic(D):
         L.append(f"\\draw (0,{y(t):.3f}) -- (-0.1,{y(t):.3f}) node[left] {{{t:.3f}}};")
         t += step
     L.append("\\draw[thick] " + " -- ".join(f"({x(K):.3f},{y(ic[K]):.3f})" for K in Ks) + ";")
+    # the selected K is marked by a filled five-pointed star, the others by dots (plain TikZ, no library)
+    star = " -- ".join(f"({90 + 36 * i}:{4.5 if i % 2 == 0 else 1.8}pt)" for i in range(10))
     for K in Ks:
-        L.append(f"\\fill ({x(K):.3f},{y(ic[K]):.3f}) circle (2pt);")
+        if K == Ksel:
+            L.append(f"\\fill[shift={{({x(K):.3f},{y(ic[K]):.3f})}}] {star} -- cycle;")
+        else:
+            L.append(f"\\fill ({x(K):.3f},{y(ic[K]):.3f}) circle (2pt);")
     L += [f"\\node at ({W / 2:.2f},-0.95) {{Number of clusters $K$}};",
           f"\\node[rotate=90] at (-1.55,{H / 2:.2f}) {{IC$(K)$}};",
           "\\end{tikzpicture}",
-          "\\caption{Information Criterion and the Number of Clusters}",
+          "\\caption{Information criterion and the number of clusters}",
           f"\\label{{fig:{KEY}_ic}}", "\\end{figure}"]
     return "\n".join(L), ic
 

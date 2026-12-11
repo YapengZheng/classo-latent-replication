@@ -50,7 +50,7 @@ Generated files go to `output/` and `runs/`, which git ignores.
 
 | Item | Where | Run time |
 |---|---|---|
-| Tables 5 to 8, Figure 3, the homogeneity tests and the robustness checks of Section 5, Table D.1 | `notebooks/savings_application.ipynb`, quick mode | 20 seconds |
+| Tables 5 to 8, Figure 4, the homogeneity tests and the robustness checks of Section 5, Table D.1 | `notebooks/savings_application.ipynb`, quick mode | 20 seconds |
 | The same from the raw data | same notebook, `MODE = "full"` | about 20 CPU-hours |
 | Tables 1 to 4 and C.1 to C.4 | `simulations/GUIDE.md` | about 5,600 CPU-hours on a cluster |
 | Simulation numbers quoted in the text of Section 4 and Appendix C | `python -I simulations/check_text_numbers.py` | 1 second |

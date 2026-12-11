@@ -18,12 +18,12 @@
 \draw (0,4.500) -- (-0.1,4.500) node[left] {0.980};
 \draw[thick] (1.000,4.122) -- (3.000,0.779) -- (5.000,1.585) -- (7.000,3.154);
 \fill (1.000,4.122) circle (2pt);
-\fill (3.000,0.779) circle (2pt);
+\fill[shift={(3.000,0.779)}] (90:4.5pt) -- (126:1.8pt) -- (162:4.5pt) -- (198:1.8pt) -- (234:4.5pt) -- (270:1.8pt) -- (306:4.5pt) -- (342:1.8pt) -- (378:4.5pt) -- (414:1.8pt) -- cycle;
 \fill (5.000,1.585) circle (2pt);
 \fill (7.000,3.154) circle (2pt);
 \node at (4.00,-0.95) {Number of clusters $K$};
 \node[rotate=90] at (-1.55,2.25) {IC$(K)$};
 \end{tikzpicture}
-\caption{Information Criterion and the Number of Clusters}
+\caption{Information criterion and the number of clusters}
 \label{fig:sav_ic}
 \end{figure}
